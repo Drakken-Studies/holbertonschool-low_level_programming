@@ -9,3 +9,5 @@ This directory is for the purpose of learning and testing with singly linked lis
 - 2-add_node.c, a funtion that adds a node to the start of a linked list.
 
 - 3-add_node_end.c, a function that adds a new node at the end of a linked list
+
+- 4-free_list.c, a function that frees a list_t list.
