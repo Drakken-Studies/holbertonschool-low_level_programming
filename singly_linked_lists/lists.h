@@ -46,5 +46,14 @@ int _putchar(char c);
 
 size_t list_len(const list_t *h);
 
+/**
+ * add_node - adds a new node at the beginning of a linked list
+ * @head: pointer to the head pointer of the list
+ * @str: string to be duplicated into the new node
+ *
+ * Return: address of the new node, or NULL on failure
+ */
+
+list_t *add_node(list_t **head, const char *str);
 
 #endif
