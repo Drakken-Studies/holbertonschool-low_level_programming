@@ -20,3 +20,4 @@ core.*
 # Build directories
 build/
 
+.vscode/settings.json
