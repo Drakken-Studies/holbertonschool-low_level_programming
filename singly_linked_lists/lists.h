@@ -19,6 +19,10 @@ typedef struct list_s
 
 /**
  * print_list - a function that prints all the elements of a list_t list.
+ *
+ * @h: pointer to head.
+ *
+ * Return: number of node hops.
  */
 
 size_t print_list(const list_t *h);
@@ -26,7 +30,9 @@ size_t print_list(const list_t *h);
 /**
  * _putchar - function that prints a character to stdout.
  *
- * @c - given character.
+ * @c: given character.
+ *
+ * Return: 0 on successful run.
  */
 
 int _putchar(char c);
