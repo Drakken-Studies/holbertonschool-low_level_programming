@@ -67,105 +67,18 @@ The output does not confirm the exact stack frame layout or whether the program 
 
 ### Manual Review
 
-Incorrect or incomplete AI findings
-
 After going through the source code, I noticed that the AI had grouped marker, local_int, local_buf and p_local into the same stack frame. These variables are actually declared in two separate functions.
-
 The AI also didn't fully explain when these variables are created and when they stop existing.
 
-Corrections
 
-The marker variable is declared within walk_stack() and remains valid until that particular recursive call returns.
-
+The marker variable is declared within walk_stack() and is valid until that particular recursive call returns.
 The other variables are declared within dump_frame(). When this function returns, those variables no longer exist. Each time dump_frame() is called, new instances of those variables are created.
 
 My conclusion
 
 One of the things I found interesting was that even though the memory addresses were the same when entering and exiting each depth, they weren't necessarily the same variables. The program was reusing the same memory locations.
-
 Overall, the AI was fairly accurate in identifying how the recursion worked and what the pointers were pointing to. However, without reviewing the source code, it couldn't accurately determine which variables belonged to each stack frame or how long they existed.
-
 This shows why it's important to understand and check the information provided by AI rather than just assuming it's correct.
-
----
-
-## 2. Heap Example
-
-### Program Output
-
-```text
-heap_example: allocations and a deliberate leak
-  alice=0x574dd8109420 name=0x574dd8109440 age=30
-  bob=0x574dd8109460 name=0x574dd8109480 age=41
-```
-
-### AI Analysis
-
-The program demonstrates heap allocations and a deliberate memory leak.
-
-#### Memory Map
-
-```text
-STACK       HEAP
-
-alice ----> Alice (age = 30)
-            0x574dd8109420
-                |
-                +--> name
-                     0x574dd8109440
-
-bob ------> Bob (age = 41)
-            0x574dd8109460
-                |
-                +--> name
-                     0x574dd8109480
-```
-
-**Stack frames and local variables:**
-
-The pointers alice and bob appear to be local variables.
-
-**Heap allocations:**
-
-Four separate allocations appear to exist. Each displayed address is 32 bytes apart.
-
-**Pointer values and aliases:**
-
-Alice and Bob point to different objects. Each object points to a separate name.
-
-**Object lifetimes:**
-
-The objects appear valid when the program prints their details. The output does not show when the program releases them.
-
-**AI limitations:**
-
-The output does not confirm the allocation sizes or which allocation causes the memory leak.
-
-### Manual Review
-
-Incorrect or incomplete AI findings
-
-The AI correctly identified the four separate heap allocations but wasn't able to identify which allocation was causing the memory leak.
-
-The AI also didn't identify the local pointer p within person_new() or explain how the allocated memory continues to exist after the function returns.
-
-Corrections
-
-After going through the source code, I found that both Bob's name and structure were freed correctly. However, Alice's structure was freed without freeing the memory allocated for her name.
-
-This results in a memory leak of 6 bytes, including the null character.
-
-The pointer p within person_new() stops existing when the function returns, but the allocated heap memory remains valid. The address is returned to either alice or bob.
-
-My conclusion
-
-One of the things I noticed was that freeing a structure doesn't automatically free other memory that was allocated separately and pointed to by that structure.
-
-I also found it interesting that a local pointer can stop existing while the memory it was pointing to continues to exist.
-
-The AI was fairly accurate in identifying the memory allocations, but without reviewing the source code, it couldn't determine which memory was freed or leaked.
-
-This also shows that a program can appear to run correctly even though it contains memory management issues.
 
 ---
 
@@ -236,118 +149,17 @@ The output does not confirm the allocation size or why the stored value changed.
 
 ### Manual Review
 
-Incorrect or incomplete AI findings
-
 The AI correctly identified the pointer aliasing and use-after-free issues. However, it didn't identify the size of the allocated array or the lifetime of the local pointer arr within make_numbers().
 
-Corrections
-
 After reviewing the source code, I found that memory was allocated for five integers. The address was returned to a and then copied to b.
-
 When free(a) is called, both pointers lose access to valid memory because they point to the same allocation.
 
-My conclusion
 
-One thing I found interesting was that freeing memory through one pointer also affects any other pointers pointing to that memory.
-
+I've found that, freeing memory through one pointer also affects any other pointers pointing to that memory.
 Even though the program was able to read and write to the released memory without crashing, this doesn't mean the memory access was valid.
-
 This shows that a program running without errors doesn't necessarily mean there aren't memory management issues.
 
----
-
-## 4. Crash Example
-
-### Program Output
-
-```text
-crash_example: deterministic NULL dereference (segmentation fault)
-  requesting n=0
-Segmentation fault         ./crash_example
-```
-
-### AI Analysis
-
-The program demonstrates a possible NULL pointer dereference.
-
-#### Step 1 - Request memory
-
-```text
-STACK       HEAP
-
-n = 0       No confirmed allocation
-```
-
-#### Step 2 - Attempt memory access
-
-```text
-Pointer --> NULL
-              X
-        Invalid access
-              |
-       Segmentation fault
-```
-
-**Stack frames and local variables:**
-
-The program displays n = 0.
-
-**Heap allocations:**
-
-No successful allocation is visible.
-
-**Pointer values and aliases:**
-
-The program title suggests that a pointer contains NULL.
-
-**Object lifetimes:**
-
-The segmentation fault terminates the program.
-
-**AI limitations:**
-
-The output does not confirm the pointer name or the exact instruction that causes the crash.
-
-### Manual Review
-
-Incorrect or incomplete AI findings
-
-The AI correctly identified a possible NULL pointer dereference but wasn't able to identify the exact instruction that caused the crash.
-
-It also couldn't confirm whether any heap memory had been allocated.
-
-Corrections
-
-After reviewing the source code, I found that allocate_numbers() returns NULL because n is 0. This happens before malloc() is called.
-
-The program then attempts to assign 42 to nums[0], even though nums doesn't point to valid memory. This causes the segmentation fault.
-
-My conclusion
-
-This example shows the importance of checking whether a pointer is valid before attempting to access memory through it.
-
-In this case, a simple NULL check before accessing nums[0] could have prevented the crash.
-
-The AI correctly identified the likely cause, but reviewing the source code allowed me to understand exactly where and why the program failed.
-
----
-
-## Overall AI Findings
-
-The four programs demonstrate different memory behaviours:
-
-- Stack memory and recursion.
-- Heap allocations and memory leaks.
-- Pointer aliasing and use-after-free.
-- NULL pointer dereferencing.
-
-Memory errors do not always cause a program to crash.
-
-The AI memory maps are conceptual representations. Source code analysis and diagnostic tools are necessary to verify the findings.
-
-## Overall Manual Conclusion
-
-Overall Manual Conclusion
+-----
 
 ### What I learned
 
