@@ -92,10 +92,6 @@ and what p_local was pointing to. But, a second glance at
 the source code was needed to understand the stack frame
 structure and variable lifetimes.
 
-This shows why it's important to understand and check
-the information provided by AI rather than just assuming
-it's correct.
-
 ---
 
 ## 3. Aliasing Example
