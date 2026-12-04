@@ -67,18 +67,34 @@ The output does not confirm the exact stack frame layout or whether the program 
 
 ### Manual Review
 
-After going through the source code, I noticed that the AI had grouped marker, local_int, local_buf and p_local into the same stack frame. These variables are actually declared in two separate functions.
-The AI also didn't fully explain when these variables are created and when they stop existing.
+After going through the source code, I noticed that the
+AI hadn't identified which stack frames the variables
+belonged to or fully explained their lifetimes.
 
+The marker variable is declared within walk_stack() and
+is valid until that particular recursive call returns.
 
-The marker variable is declared within walk_stack() and is valid until that particular recursive call returns.
-The other variables are declared within dump_frame(). When this function returns, those variables no longer exist. Each time dump_frame() is called, new instances of those variables are created.
+The other variables, local_int, local_buf and p_local,
+are declared within dump_frame(). When this function
+returns, those variables no longer exist. Each time
+dump_frame() is called, new instances are created.
 
-My conclusion
+### My conclusion
 
-One of the things I found interesting was that even though the memory addresses were the same when entering and exiting each depth, they weren't necessarily the same variables. The program was reusing the same memory locations.
-Overall, the AI was fairly accurate in identifying how the recursion worked and what the pointers were pointing to. However, without reviewing the source code, it couldn't accurately determine which variables belonged to each stack frame or how long they existed.
-This shows why it's important to understand and check the information provided by AI rather than just assuming it's correct.
+I found that even though the memory addresses were the 
+same when entering and exiting each depth, they weren't
+the same instances of the variables. The program was
+reusing the same memory locations.
+
+Overall, the AI correctly understood the recursion, 
+the 48-byte difference between marker addresses
+and what p_local was pointing to. But, a second glance at
+the source code was needed to understand the stack frame
+structure and variable lifetimes.
+
+This shows why it's important to understand and check
+the information provided by AI rather than just assuming
+it's correct.
 
 ---
 
@@ -149,34 +165,28 @@ The output does not confirm the allocation size or why the stored value changed.
 
 ### Manual Review
 
-The AI correctly identified the pointer aliasing and use-after-free issues. However, it didn't identify the size of the allocated array or the lifetime of the local pointer arr within make_numbers().
+The AI correctly identified the pointer aliasing and
+use-after-free issues. But, it didn't identify the
+size of the allocated memory or fully explain the
+lifetime of the local pointer arr.
 
-After reviewing the source code, I found that memory was allocated for five integers. The address was returned to a and then copied to b.
-When free(a) is called, both pointers lose access to valid memory because they point to the same allocation.
+I found that memory was allocated for five integers 
+within make_numbers(). The address was returned to a
+and then copied to b, meaning both pointers reference
+the same allocation.
 
+When free(a) is called, the lifetime of the allocated
+memory ends and both pointers become dangling pointers.
 
-I've found that, freeing memory through one pointer also affects any other pointers pointing to that memory.
-Even though the program was able to read and write to the released memory without crashing, this doesn't mean the memory access was valid.
-This shows that a program running without errors doesn't necessarily mean there aren't memory management issues.
+### My conclusion
 
------
+It appears that freeing memory through one pointer also
+affects any other pointers referencing that memory.
 
-### What I learned
+Even though the program was able to read and write to
+the released memory without crashing, this doesn't
+mean the memory access was valid.
 
-I've gained a better understanding of stack and heap memory, pointer relationships and object lifetimes. I've also learned that memory errors don't always cause a program to crash.
-
-### What the AI identified correctly
-
-The AI correctly identified recursion, heap allocations, pointer aliasing, use-after-free and the likely cause of the segmentation fault.
-
-### What the AI identified incorrectly
-
-The AI incorrectly grouped variables into the same stack frame and provided incomplete information about object lifetimes and memory allocations.
-
-### Limitations of using AI for memory analysis
-
-The AI can make reasonable assumptions based on terminal outputs, but these aren't always accurate or complete.
-
-### Final conclusion
-
-AI is a useful learning tool, but it's important to verify its findings against the source code and use diagnostic tools such as Valgrind.
+The AI correctly identified the memory misuse,
+but checking the source code helped me understand
+the allocation size and why the issue occurred.
