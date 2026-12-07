@@ -9,3 +9,5 @@ The focus of this project is understanding how to traverse and manipulate linked
 - 1-dlistint_len.c, a function that returns the number of elements in a doubly linked list.
 
 - 2-add_dnodeint.c, a function that adds a new node to the beginning of a doubly linked list.
+
+- 3-add_dnodeint_end.c, a function that adds a new node at the end of a doubly linked list.
