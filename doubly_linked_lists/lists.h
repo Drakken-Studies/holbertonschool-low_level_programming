@@ -78,4 +78,14 @@ dlistint_t *get_dnodeint_at_index(dlistint_t *head, unsigned int index);
  */
 int sum_dlistint(dlistint_t *head);
 
+/**
+ * insert_dnodeint_at_index - Inserts a node at a specified index
+ * @h: Pointer to the pointer to the first node
+ * @idx: Index at which to insert the new node
+ * @n: Integer to store in the new node
+ *
+ * Return: Address of the new node, or NULL on failure
+ */
+dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n);
+
 #endif
