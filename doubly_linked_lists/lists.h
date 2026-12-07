@@ -53,4 +53,12 @@ dlistint_t *add_dnodeint(dlistint_t **head, const int n);
  */
 dlistint_t *add_dnodeint_end(dlistint_t **head, const int n);
 
+/**
+ * free_dlistint - Frees a doubly linked list
+ * @head: Pointer to the first node of the list
+ *
+ * Return: Nothing
+ */
+void free_dlistint(dlistint_t *head);
+
 #endif
