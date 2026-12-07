@@ -37,4 +37,12 @@ typedef struct hash_table_s
  */
 hash_table_t *hash_table_create(unsigned long int size);
 
+/**
+ * hash_djb2 - Generates a hash using the djb2 algorithm
+ * @str: String to generate a hash from
+ *
+ * Return: Generated hash value
+ */
+unsigned long int hash_djb2(const unsigned char *str);
+
 #endif
