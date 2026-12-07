@@ -35,4 +35,13 @@ size_t print_dlistint(const dlistint_t *h);
  */
 size_t dlistint_len(const dlistint_t *h);
 
+/**
+ * add_dnodeint - Adds a new node at the beginning of a doubly linked list
+ * @head: Pointer to the pointer to the first node
+ * @n: Integer to store in the new node
+ *
+ * Return: Address of the new node, or NULL on failure
+ */
+dlistint_t *add_dnodeint(dlistint_t **head, const int n);
+
 #endif
