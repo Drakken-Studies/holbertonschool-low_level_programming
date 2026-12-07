@@ -54,4 +54,14 @@ unsigned long int hash_djb2(const unsigned char *str);
  */
 unsigned long int key_index(const unsigned char *key, unsigned long int size);
 
+/**
+ * hash_table_set - Adds or updates an element in a hash table
+ * @ht: Pointer to the hash table
+ * @key: Key associated with the element
+ * @value: Value associated with the key
+ *
+ * Return: 1 on success, or 0 on failure
+ */
+int hash_table_set(hash_table_t *ht, const char *key, const char *value);
+
 #endif
