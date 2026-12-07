@@ -70,4 +70,12 @@ void free_dlistint(dlistint_t *head);
  */
 dlistint_t *get_dnodeint_at_index(dlistint_t *head, unsigned int index);
 
+/**
+ * sum_dlistint - Calculates the sum of all nodes in a doubly linked list
+ * @head: Pointer to the first node of the list
+ *
+ * Return: Sum of all integers, or 0 if the list is empty
+ */
+int sum_dlistint(dlistint_t *head);
+
 #endif
