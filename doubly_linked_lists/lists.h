@@ -61,4 +61,13 @@ dlistint_t *add_dnodeint_end(dlistint_t **head, const int n);
  */
 void free_dlistint(dlistint_t *head);
 
+/**
+ * get_dnodeint_at_index - Gets a node at a specified index
+ * @head: Pointer to the first node of the list
+ * @index: Index of the requested node
+ *
+ * Return: Address of the requested node, or NULL if it does not exist
+ */
+dlistint_t *get_dnodeint_at_index(dlistint_t *head, unsigned int index);
+
 #endif

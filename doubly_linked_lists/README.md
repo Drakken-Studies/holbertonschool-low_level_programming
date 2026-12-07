@@ -13,3 +13,5 @@ The focus of this project is understanding how to traverse and manipulate linked
 - 3-add_dnodeint_end.c, a function that adds a new node at the end of a doubly linked list.
 
 - 4-free_dlistint.c, a function that frees a doubly linked list.
+
+- 5-get_dnodeint.c, a function that returns the node at a specified index in a doubly linked list.
