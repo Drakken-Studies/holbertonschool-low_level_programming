@@ -27,4 +27,12 @@ typedef struct dlistint_s
  */
 size_t print_dlistint(const dlistint_t *h);
 
+/**
+ * dlistint_len - Counts the nodes in a doubly linked list
+ * @h: Pointer to the first node of the list
+ *
+ * Return: Number of nodes in the list
+ */
+size_t dlistint_len(const dlistint_t *h);
+
 #endif
