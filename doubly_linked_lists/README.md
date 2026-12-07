@@ -19,3 +19,5 @@ The focus of this project is understanding how to traverse and manipulate linked
 - 6-sum_dlistint.c, a function that returns the sum of all integers stored in a doubly linked list.
 
 - 7-insert_dnodeint.c, a function that inserts a new node at a specified index in a doubly linked list.
+
+- 8-delete_dnodeint.c, a function that deletes a node at a specified index in a doubly linked list.

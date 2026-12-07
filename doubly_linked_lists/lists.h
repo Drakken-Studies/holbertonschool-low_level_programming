@@ -88,4 +88,13 @@ int sum_dlistint(dlistint_t *head);
  */
 dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n);
 
+/**
+ * delete_dnodeint_at_index - Deletes a node at a specified index
+ * @head: Pointer to the pointer to the first node
+ * @index: Index of the node to delete
+ *
+ * Return: 1 on success, or -1 on failure
+ */
+int delete_dnodeint_at_index(dlistint_t **head, unsigned int index);
+
 #endif
