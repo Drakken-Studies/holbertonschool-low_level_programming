@@ -9,3 +9,5 @@ The focus of this project is understanding hash functions, key-value pairs, coll
 - 1-djb2.c, a function that generates a hash value from a string using the djb2 algorithm.
 
 - 2-key_index.c, a function that calculates the array index of a key using the djb2 hash function.
+
+- 4-hash_table_get.c, a function that retrieves the value associated with a specified key in a hash table.
