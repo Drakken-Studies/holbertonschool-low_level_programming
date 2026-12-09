@@ -1,6 +1,32 @@
 #include "hash_tables.h"
 
 /**
+ * create_node - Creates a new hash table node
+ * @key: Key to store in the node
+ * @value: Value to store in the node
+ *
+ * Return: Pointer to the new node, or NULL on failure
+ */
+static hash_node_t *create_node(const char *key, const char *value)
+{
+	hash_node_t *new;
+
+	new = malloc(sizeof(hash_node_t));
+	if (new == NULL)
+		return (NULL);
+	new->key = strdup(key);
+	new->value = strdup(value);
+	if (new->key == NULL || new->value == NULL)
+	{
+		free(new->value);
+		free(new->key);
+		free(new);
+		return (NULL);
+	}
+	return (new);
+}
+
+/**
  * hash_table_set - Adds or updates an element in a hash table
  * @ht: Pointer to the hash table
  * @key: Key associated with the element
@@ -33,18 +59,9 @@ int hash_table_set(hash_table_t *ht, const char *key, const char *value)
 		}
 		temp = temp->next;
 	}
-	new = malloc(sizeof(hash_node_t));
+	new = create_node(key, value);
 	if (new == NULL)
 		return (0);
-	new->key = strdup(key);
-	new->value = strdup(value);
-	if (new->key == NULL || new->value == NULL)
-	{
-		free(new->value);
-		free(new->key);
-		free(new);
-		return (0);
-	}
 	new->next = ht->array[index];
 	ht->array[index] = new;
 	return (1);
