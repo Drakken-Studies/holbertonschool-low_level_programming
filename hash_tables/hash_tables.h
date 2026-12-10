@@ -81,4 +81,12 @@ char *hash_table_get(const hash_table_t *ht, const char *key);
  */
 void hash_table_print(const hash_table_t *ht);
 
+/**
+ * hash_table_delete - Deletes a hash table and frees its memory
+ * @ht: Pointer to the hash table
+ *
+ * Return: Nothing
+ */
+void hash_table_delete(hash_table_t *ht);
+
 #endif

@@ -13,3 +13,5 @@ The focus of this project is understanding hash functions, key-value pairs, coll
 - 4-hash_table_get.c, a function that retrieves the value associated with a specified key in a hash table.
 
 - 5-hash_table_print.c, a function that prints all key/value pairs in a hash table in the order they appear in the array and linked lists.
+
+- 6-hash_table_delete.c, a function that deletes a hash table and frees all dynamically allocated memory associated with it.
