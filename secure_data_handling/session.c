@@ -7,12 +7,19 @@ session_t *session_create(const char *id, unsigned int uid,
 {
 	session_t *s;
 
+	if (id == NULL || (data == NULL && data_len > 0))
+		return (NULL); /* Checking for valid inputs */
 	s = (session_t *)malloc(sizeof(*s));
 	if (!s)
 		return NULL;
 
-	s->id = (char *)id;
+	s->id = strdup(id);
 
+	if (s->id == NULL)
+	{
+		free(s); /* Free memory here*/
+		return (NULL);
+	}
 	s->uid = uid;
 
 	if (data_len > 0)
@@ -20,7 +27,9 @@ session_t *session_create(const char *id, unsigned int uid,
 		s->data = (unsigned char *)malloc(data_len);
 		if (!s->data)
 		{
-			return NULL;
+			free(s->id); /* Free memory here*/
+			free(s);     /* Free memory here*/
+			return (NULL);
 		}
 		memcpy(s->data, data, data_len);
 		s->data_len = data_len;
