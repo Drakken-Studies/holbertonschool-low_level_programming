@@ -11,3 +11,5 @@ The focus of this project is understanding hash functions, key-value pairs, coll
 - 2-key_index.c, a function that calculates the array index of a key using the djb2 hash function.
 
 - 4-hash_table_get.c, a function that retrieves the value associated with a specified key in a hash table.
+
+- 5-hash_table_print.c, a function that prints all key/value pairs in a hash table in the order they appear in the array and linked lists.
