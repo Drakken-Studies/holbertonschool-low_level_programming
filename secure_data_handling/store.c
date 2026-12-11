@@ -11,6 +11,7 @@ void store_init(store_t *st)
 static node_t *node_create(session_t *s)
 {
 	node_t *n = (node_t *)malloc(sizeof(*n));
+
 	if (!n)
 		return NULL;
 	n->sess = s;
@@ -22,27 +23,52 @@ int store_add(store_t *st, session_t *s)
 {
 	node_t *n, *cur;
 
-	if (!st || !s || !s->id)
-		return 0;
+	/* Destroy rejected session if input is invalid */
+	if (!st || !s)
+	{
+		session_destroy(s);
+		return (0);
+	}
+
+	/* Prevent freeing an already stored session */
+	cur = st->head;
+	while (cur != NULL)
+	{
+		if (cur->sess == s)
+			return (0);
+		cur = cur->next;
+	}
+
+	if (s->id == NULL)
+	{
+		session_destroy(s);
+		return (0);
+	}
 
 	cur = st->head;
 	while (cur)
 	{
+		/* Destroy the new session if its ID already exists */
 		if (cur->sess && cur->sess->id &&
 		    strcmp(cur->sess->id, s->id) == 0)
-			return 0;
+		{
+			session_destroy(s);
+			return (0);
+		}
 		cur = cur->next;
 	}
 
+	/* Destroy the session if node allocation fails */
 	n = node_create(s);
 	if (!n)
 	{
-		return 0;
+		session_destroy(s);
+		return (0);
 	}
 
 	n->next = st->head;
 	st->head = n;
-	return 1;
+	return (1);
 }
 
 session_t *store_get(store_t *st, const char *id)
