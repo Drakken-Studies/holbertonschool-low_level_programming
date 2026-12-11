@@ -21,3 +21,13 @@ core.*
 build/
 
 .vscode/settings.json
+ai_memory_visualizer_valgrind_tracer/programs/crash_example.c
+.vscode/launch.json
+ai_memory_visualizer_valgrind_tracer/programs/crash_example.c
+dynamic_analysis/source.c
+ai_memory_visualizer_valgrind_tracer/programs/aliasing_example
+ai_memory_visualizer_valgrind_tracer/programs/crash_example
+ai_memory_visualizer_valgrind_tracer/programs/crash_example.c
+ai_memory_visualizer_valgrind_tracer/programs/heap_example
+ai_memory_visualizer_valgrind_tracer/programs/stack_example
+ai_memory_visualizer_valgrind_tracer/programs/crash_example.c

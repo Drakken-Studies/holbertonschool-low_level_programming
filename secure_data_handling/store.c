@@ -136,6 +136,8 @@ void store_destroy(store_t *st)
 		return;
 
 	cur = st->head;
+	/* Detach the list before freeing its nodes */
+	st->head = NULL;
 	while (cur)
 	{
 		next = cur->next;
@@ -146,5 +148,4 @@ void store_destroy(store_t *st)
 
 		cur = next;
 	}
-	st->head = NULL;
 }
