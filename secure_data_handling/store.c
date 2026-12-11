@@ -93,6 +93,9 @@ int store_delete(store_t *st, const char *id, session_t **out)
 {
 	node_t *cur, *prev;
 
+	/* Initialise output pointer before attempting deletion */
+	if (out)
+		*out = NULL;
 	if (!st || !id)
 		return 0;
 
@@ -109,10 +112,12 @@ int store_delete(store_t *st, const char *id, session_t **out)
 			else
 				st->head = cur->next;
 
+			/* Transfer ownership or destroy the session */
 			if (out)
 				*out = cur->sess;
+			else
+				session_destroy(cur->sess);
 
-			session_destroy(cur->sess);
 			free(cur);
 			return 1;
 		}
