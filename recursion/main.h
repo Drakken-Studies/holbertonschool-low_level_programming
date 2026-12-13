@@ -15,6 +15,8 @@
  * _pow_recursion - function that returns the value of x raised to the power of
  *	y.
  * _sqrt_recursion - function that returns the natural square root of a number.
+ *
+ * is_prime_number - function that determines if a number is prime.
  */
 
 int _putchar(char c);
@@ -24,5 +26,6 @@ int _strlen_recursion(char *s);
 int factorial(int n);
 int _pow_recursion(int x, int y);
 int _sqrt_recursion(int n);
+int is_prime_number(int n);
 
 #endif
