@@ -1,20 +1,16 @@
 #include "main.h"
 
 /**
- * _strlen_recursion - Returns the length of a string recursively.
- * @s: Pointer to the string.
+ * _strlen_recursion - function that returns the length of a string.
+ * @s: pointer to the string.
  *
- * Return: Length of the string.
+ * Return: length of the string.
  */
 int _strlen_recursion(char *s)
 {
-	int i;
-
-	i = 0;
-	if (*s != '\0')
+	if (*s == '\0')
 	{
-		i++;
-		_strlen_recusrion(++s);
+		return (0);
 	}
-	return (i);
+	return (_strlen_recursion(s + 1) + 1);
 }
