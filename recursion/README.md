@@ -4,3 +4,4 @@ Introduction to recusrion in C. This is a playground for my learning through the
 
 - New file 0-puts_recursion.c
 
+- New file 2-strlen_recursion.c

@@ -4,7 +4,7 @@
 /*
  * _putchar - _putchar - writes the character c to stdout
  *
- * _puts_recursion - function that prints a string, followed by a new line. 
+ * _puts_recursion - function that prints a string, followed by a new line.
  *
  * _print_rev_recursion - function that prints a string in reverse.
  *
