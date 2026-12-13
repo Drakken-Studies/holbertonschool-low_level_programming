@@ -11,3 +11,5 @@ Introduction to recusrion in C. This is a playground for my learning through the
 - New file 3-factorial.c
 
 - New file 4-pow_recursion.c
+
+- New file 5-sqrt_recursion.c
