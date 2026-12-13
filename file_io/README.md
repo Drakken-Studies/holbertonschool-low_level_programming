@@ -1,0 +1,5 @@
+## Unreleased ##
+
+Introduction to file descriptors and file permissions in C. This is a playground for my learning through the holberton program.
+
+- New file 0-read_textfile.c
