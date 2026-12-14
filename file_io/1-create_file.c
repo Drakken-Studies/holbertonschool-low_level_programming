@@ -32,7 +32,7 @@ int create_file(const char *filename, char *text_content)
 	bytes_written = write(fd, text_content, len);
 	close(fd);
 
-	if (len != bytes_written)
+	if (bytes_written != (ssize_t)len)
 		return (-1);
 
 	return (1);
